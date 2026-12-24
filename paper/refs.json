@@ -1,0 +1,328 @@
+{
+ "hebrail": {
+  "text": "G. Hebrail and A. Berard. Individual household electric power consumption. UCI Machine Learning Repository, 2006. Dataset. doi:10.24432/C58K54."
+ },
+ "kaiser2026": {
+  "text": "K. Kaiser, M. Kreft, M. Gonzalez Vaya, and G. Hug. Dataset on residential electricity load profiles in Switzerland. Zenodo, 2026. Dataset. doi:10.5281/zenodo.21398769."
+ },
+ "ke2017": {
+  "text": "G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu. LightGBM: a highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30 (NIPS 2017), pages 3146-3154, 2017."
+ },
+ "pedregosa2011": {
+  "text": "F. Pedregosa, G. Varoquaux, A. Gramfort, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research, 12:2825-2830, 2011."
+ },
+ "harris2020": {
+  "text": "C. R. Harris, K. J. Millman, S. J. van der Walt, et al. Array programming with NumPy. Nature, 585(7825):357-362, 2020. doi:10.1038/s41586-020-2649-2."
+ },
+ "fan2017": {
+  "text": "H. Fan, I. F. MacGill, and A. B. Sproul. Statistical analysis of drivers of residential peak electricity demand. Energy and Buildings, 141:205-217, 2017. doi:10.1016/j.enbuild.2017.02.030.",
+  "year": 2017,
+  "venue": "Energy and Buildings",
+  "doi": "10.1016/j.enbuild.2017.02.030",
+  "title": "Statistical analysis of drivers of residential peak electricity demand"
+ },
+ "harikrishnan2025": {
+  "text": "H. G. R, S. Sreedharan, and N. B. C. Advanced short-term load forecasting for residential demand response: An XGBoost-ANN ensemble approach. Electric Power Systems Research, 242:111476, 2025. doi:10.1016/j.epsr.2025.111476.",
+  "year": 2025,
+  "venue": "Electric Power Systems Research",
+  "doi": "10.1016/j.epsr.2025.111476",
+  "title": "Advanced short-term load forecasting for residential demand response: An XGBoost-ANN ensemble approach"
+ },
+ "inala2025": {
+  "text": "K. P. Inala, and R. Manojkumar. Load forecasting for home energy management using light gradient boosting machine learning algorithm. International Journal of Ambient Energy, 46(1):2577864, 2025. doi:10.1080/01430750.2025.2577864.",
+  "year": 2025,
+  "venue": "International Journal of Ambient Energy",
+  "doi": "10.1080/01430750.2025.2577864",
+  "title": "Load forecasting for home energy management using light gradient boosting machine learning algorithm"
+ },
+ "jiang2021": {
+  "text": "L. Jiang, X. Wang, W. Li, L. Wang, X. Yin, and L. Jia. Hybrid Multitask Multi-Information Fusion Deep Learning for Household Short-Term Load Forecasting. IEEE Transactions on Smart Grid, 12(6):5362-5372, 2021. doi:10.1109/TSG.2021.3091469.",
+  "year": 2021,
+  "venue": "IEEE Transactions on Smart Grid",
+  "doi": "10.1109/TSG.2021.3091469",
+  "title": "Hybrid Multitask Multi-Information Fusion Deep Learning for Household Short-Term Load Forecasting"
+ },
+ "zhao2023": {
+  "text": "H. Zhao, Y. Wu, L. Ma, and S. Pan. Spatial and Temporal Attention-Enabled Transformer Network for Multivariate Short-Term Residential Load Forecasting. IEEE Transactions on Instrumentation and Measurement, 72:1-11, 2023. doi:10.1109/TIM.2023.3305655.",
+  "year": 2023,
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "doi": "10.1109/TIM.2023.3305655",
+  "title": "Spatial and Temporal Attention-Enabled Transformer Network for Multivariate Short-Term Residential Load Forecasting"
+ },
+ "lin2025": {
+  "text": "W. Lin, D. Wu, and M. R. M. Jenkin. Electric Load Forecasting for Individual Households via Spatial-Temporal Knowledge Distillation. IEEE Transactions on Power Systems, 40(1):572-584, 2025. doi:10.1109/TPWRS.2024.3393926.",
+  "year": 2025,
+  "venue": "IEEE Transactions on Power Systems",
+  "doi": "10.1109/TPWRS.2024.3393926",
+  "title": "Electric Load Forecasting for Individual Households via Spatial-Temporal Knowledge Distillation"
+ },
+ "xia2022": {
+  "text": "Z. Xia, H. Ma, T. K. Saha, and R. Zhang. Consumption Scenario-Based Probabilistic Load Forecasting of Single Household. IEEE Transactions on Smart Grid, 13(2):1075-1087, 2022. doi:10.1109/TSG.2021.3132039.",
+  "year": 2022,
+  "venue": "IEEE Transactions on Smart Grid",
+  "doi": "10.1109/TSG.2021.3132039",
+  "title": "Consumption Scenario-Based Probabilistic Load Forecasting of Single Household"
+ },
+ "botman2025": {
+  "text": "L. Botman, J. Lago, T. Becker, K. Vanthournout, and B. D. Moor. A global probabilistic approach for short-term forecasting of individual households electricity consumption. Applied Energy, 382:125168, 2025. doi:10.1016/j.apenergy.2024.125168.",
+  "year": 2025,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2024.125168",
+  "title": "A global probabilistic approach for short-term forecasting of individual households electricity consumption"
+ },
+ "komatsu2020": {
+  "text": "H. Komatsu, and O. Kimura. Peak demand alert system based on electricity demand forecasting for smart meter data. Energy and Buildings, 225:110307, 2020. doi:10.1016/j.enbuild.2020.110307.",
+  "year": 2020,
+  "venue": "Energy and Buildings",
+  "doi": "10.1016/j.enbuild.2020.110307",
+  "title": "Peak demand alert system based on electricity demand forecasting for smart meter data"
+ },
+ "nathan2026": {
+  "text": "N. Nathan, and S. Pathmanaban. Peak-aware short-term household electricity consumption forecasting using deep learning and transformer-based architectures. Scientific Reports, 16(1):42745, 2026. doi:10.1038/s41598-026-71915-2.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "doi": "10.1038/s41598-026-71915-2",
+  "title": "Peak-aware short-term household electricity consumption forecasting using deep learning and transformer-based architectures"
+ },
+ "haben2021": {
+  "text": "S. Haben, S. Arora, G. Giasemidis, M. Voß, and D. V. Greetham. Review of low voltage load forecasting: Methods, applications, and recommendations. Applied Energy, 304:117798, 2021. doi:10.1016/j.apenergy.2021.117798.",
+  "year": 2021,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2021.117798",
+  "title": "Review of low voltage load forecasting: Methods, applications, and recommendations"
+ },
+ "li2025": {
+  "text": "H. Li, M. Heleno, W. Zhang, K. Sun, L. R. Garcia, and T. Hong. A cross-dimensional analysis of data-driven short-term load forecasting methods with large-scale smart meter data. Energy and Buildings, 344:115909, 2025. doi:10.1016/j.enbuild.2025.115909.",
+  "year": 2025,
+  "venue": "Energy and Buildings",
+  "doi": "10.1016/j.enbuild.2025.115909",
+  "title": "A cross-dimensional analysis of data-driven short-term load forecasting methods with large-scale smart meter data"
+ },
+ "yang2022": {
+  "text": "W. Yang, J. Shi, S. Li, Z. Song, Z. Zhang, and Z. Chen. A combined deep learning load forecasting model of single household resident user considering multi-time scale electricity consumption behavior. Applied Energy, 307:118197, 2022. doi:10.1016/j.apenergy.2021.118197.",
+  "year": 2022,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2021.118197",
+  "title": "A combined deep learning load forecasting model of single household resident user considering multi-time scale electricity consumption behavior"
+ },
+ "grabner2023": {
+  "text": "M. Grabner, Y. Wang, Q. Wen, B. Blažič, and V. Štruc. A Global Modeling Framework for Load Forecasting in Distribution Networks. IEEE Transactions on Smart Grid, 14(6):4927-4941, 2023. doi:10.1109/TSG.2023.3264525.",
+  "year": 2023,
+  "venue": "IEEE Transactions on Smart Grid",
+  "doi": "10.1109/TSG.2023.3264525",
+  "title": "A Global Modeling Framework for Load Forecasting in Distribution Networks"
+ },
+ "lu2024": {
+  "text": "N. Lu, S. Liu, Q. Wen, Q. Chen, L. Sun, and Y. Wang. Federated Domain Separation for Distributed Forecasting of Non-IID Household Loads. IEEE Transactions on Smart Grid, 15(4):4271-4283, 2024. doi:10.1109/TSG.2024.3367766.",
+  "year": 2024,
+  "venue": "IEEE Transactions on Smart Grid",
+  "doi": "10.1109/TSG.2024.3367766",
+  "title": "Federated Domain Separation for Distributed Forecasting of Non-IID Household Loads"
+ },
+ "zhu2025": {
+  "text": "S. Zhu, X. Shi, H. Q. Zhao, Y. Chen, H. Zhang, X. Song, T. Wu, and J. Yan. Personalized federated learning for household electricity load prediction with imbalanced historical data. Applied Energy, 384:125419, 2025. doi:10.1016/j.apenergy.2025.125419.",
+  "year": 2025,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2025.125419",
+  "title": "Personalized federated learning for household electricity load prediction with imbalanced historical data"
+ },
+ "chauhan2025": {
+  "text": "N. Chauhan, S. A. Bansal, and M. Malik. BiLSTM-based regression model for electricity energy consumption prediction. Sadhana, 50(4):292, 2025. doi:10.1007/s12046-025-02968-8.",
+  "year": 2025,
+  "venue": "Sadhana",
+  "doi": "10.1007/s12046-025-02968-8",
+  "title": "BiLSTM-based regression model for electricity energy consumption prediction"
+ },
+ "jaiganesh2025": {
+  "text": "P. M. J. Ganesh, B. M. Sundaram, P. K. Balachandran, and M. A. A. M. Zainuri. Syner-Dandelion Optimization Integrated Temporal Recurrent Transformer Network for Accurate Energy Load Forecasting in IoT-Smart Grids. IEEE Internet of Things Journal, 12(20):41752-41770, 2025. doi:10.1109/JIOT.2025.3590389.",
+  "year": 2025,
+  "venue": "IEEE Internet of Things Journal",
+  "doi": "10.1109/JIOT.2025.3590389",
+  "title": "Syner-Dandelion Optimization Integrated Temporal Recurrent Transformer Network for Accurate Energy Load Forecasting in IoT-Smart Grids"
+ },
+ "cascone2023": {
+  "text": "L. Cascone, S. Sadiq, S. Ullah, S. Mirjalili, H. U. R. Siddiqui, and M. Umer. Predicting Household Electric Power Consumption Using Multi-step Time Series with Convolutional LSTM. Big Data Research, 31:100360, 2023. doi:10.1016/j.bdr.2022.100360.",
+  "year": 2023,
+  "venue": "Big Data Research",
+  "doi": "10.1016/j.bdr.2022.100360",
+  "title": "Predicting Household Electric Power Consumption Using Multi-step Time Series with Convolutional LSTM"
+ },
+ "dai2026": {
+  "text": "S. Dai, F. Meng, H. Dai, Q. Wang, X. Chen, W. Bai, P. Shi, R. Allmendinger, Y. Zhang, and J. Liu. Machine learning in peak demand forecasting: foundations, trends, and insights. Renewable and Sustainable Energy Reviews, 227:116500, 2026. doi:10.1016/j.rser.2025.116500.",
+  "year": 2026,
+  "venue": "Renewable and Sustainable Energy Reviews",
+  "doi": "10.1016/j.rser.2025.116500",
+  "title": "Machine learning in peak demand forecasting: foundations, trends, and insights"
+ },
+ "mughees2021": {
+  "text": "N. Mughees, S. A. Mohsin, A. Mughees, and A. Mughees. Deep sequence to sequence Bi-LSTM neural networks for day-ahead peak load forecasting. Expert Systems with Applications, 175:114844, 2021. doi:10.1016/j.eswa.2021.114844.",
+  "year": 2021,
+  "venue": "Expert Systems with Applications",
+  "doi": "10.1016/j.eswa.2021.114844",
+  "title": "Deep sequence to sequence Bi-LSTM neural networks for day-ahead peak load forecasting"
+ },
+ "nie2024": {
+  "text": "R. Nie, J. Che, F. Yuan, and W. Zhao. Forecasting peak electric load: Robust support vector regression with smooth nonconvex ϵ‐insensitive loss. Journal of Forecasting, 43(6):1902-1917, 2024. doi:10.1002/for.3118.",
+  "year": 2024,
+  "venue": "Journal of Forecasting",
+  "doi": "10.1002/for.3118",
+  "title": "Forecasting peak electric load: Robust support vector regression with smooth nonconvex ϵ‐insensitive loss"
+ },
+ "zhang2024": {
+  "text": "T. Zhang, X. Zhang, O. Rubasinghe, Y. Liu, Y. H. Chow, H. H. Iu, and T. L. Fernando. Long-Term Energy and Peak Power Demand Forecasting Based on Sequential-XGBoost. IEEE Transactions on Power Systems, 39(2):3088-3104, 2024. doi:10.1109/TPWRS.2023.3289400.",
+  "year": 2024,
+  "venue": "IEEE Transactions on Power Systems",
+  "doi": "10.1109/TPWRS.2023.3289400",
+  "title": "Long-Term Energy and Peak Power Demand Forecasting Based on Sequential-XGBoost"
+ },
+ "xia2024": {
+  "text": "Z. Xia, R. Zhang, H. Ma, and T. K. Saha. Day-Ahead Electricity Consumption Prediction of Individual Household-Capturing Peak Consumption Pattern. IEEE Transactions on Smart Grid, 15(3):2971-2984, 2024. doi:10.1109/TSG.2023.3332281.",
+  "year": 2024,
+  "venue": "IEEE Transactions on Smart Grid",
+  "doi": "10.1109/TSG.2023.3332281",
+  "title": "Day-Ahead Electricity Consumption Prediction of Individual Household-Capturing Peak Consumption Pattern"
+ },
+ "rasouli2025": {
+  "text": "A. Rasouli, M. Rastegar, and S. M. Fakhrahmad. Very Short-Term Class-Based Residential Load Forecasting: An Ensemble of Statistical, ML and DL Models with Cyclical Feature Engineering. Iranian Journal of Science and Technology, Transactions of Electrical Engineering, 49(4):2049-2062, 2025. doi:10.1007/s40998-025-00845-y.",
+  "year": 2025,
+  "venue": "Iranian Journal of Science and Technology, Transactions of Electrical Engineering",
+  "doi": "10.1007/s40998-025-00845-y",
+  "title": "Very Short-Term Class-Based Residential Load Forecasting: An Ensemble of Statistical, ML and DL Models with Cyclical Feature Engineering"
+ },
+ "portase2026": {
+  "text": "R. L. Portase, and R. Potolea. Robust explainable forecasting via heterogeneous sensor fusion with applications in residential peak load management. Energy and AI, 24:100764, 2026. doi:10.1016/j.egyai.2026.100764.",
+  "year": 2026,
+  "venue": "Energy and AI",
+  "doi": "10.1016/j.egyai.2026.100764",
+  "title": "Robust explainable forecasting via heterogeneous sensor fusion with applications in residential peak load management"
+ },
+ "moon2020": {
+  "text": "H.-J. Moon, S.-J. Bu, and S.-B. Cho. Learning disentangled representation of residential power demand peak via convolutional-recurrent triplet network. In 2020 IEEE International Conference on Data Mining Workshops (ICDMW), pages 757-761, 2020. doi:10.1109/ICDMW51313.2020.00110."
+ },
+ "geetha2021": {
+  "text": "R. Geetha, K. Ramyadevi, and M. Balasubramanian. Prediction of domestic power peak demand and consumption using supervised machine learning with smart meter dataset. Multimedia Tools and Applications, 80(13):19675-19693, 2021. doi:10.1007/s11042-021-10696-4.",
+  "year": 2021,
+  "venue": "Multimedia Tools and Applications",
+  "doi": "10.1007/s11042-021-10696-4",
+  "title": "Prediction of domestic power peak demand and consumption using supervised machine learning with smart meter dataset"
+ },
+ "roshan2024": {
+  "text": "A. Roshan, and D. Ganga. Intelligent categorization and interactive mechanism for smart demand side management of residential consumers. Sustainable Energy, Grids and Networks, 37:101255, 2024. doi:10.1016/j.segan.2023.101255.",
+  "year": 2024,
+  "venue": "Sustainable Energy, Grids and Networks",
+  "doi": "10.1016/j.segan.2023.101255",
+  "title": "Intelligent categorization and interactive mechanism for smart demand side management of residential consumers"
+ },
+ "gajowniczek2017": {
+  "text": "K. Gajowniczek, R. Nafkha, and T. Ząbkowski. Electricity peak demand classification with artificial neural networks. Annals of Computer Science and Information Systems, 11:307-315, 2017. doi:10.15439/2017F168.",
+  "year": 2017,
+  "venue": "Annals of Computer Science and Information Systems",
+  "doi": "10.15439/2017F168",
+  "title": "Electricity peak demand classification with artificial neural networks"
+ },
+ "fu2022": {
+  "text": "T. Fu, H. Zhou, X. Ma, Z. J. Hou, and D. X. Wu. Predicting peak day and peak hour of electricity demand with ensemble machine learning. Frontiers in Energy Research, 10:944804, 2022. doi:10.3389/fenrg.2022.944804.",
+  "year": 2022,
+  "venue": "Frontiers in Energy Research",
+  "doi": "10.3389/fenrg.2022.944804",
+  "title": "Predicting peak day and peak hour of electricity demand with ensemble machine learning"
+ },
+ "lemos2021": {
+  "text": "J. Lemos-Vinasco, P. Bacher, and J. K. Møller. Probabilistic load forecasting considering temporal correlation: Online models for the prediction of households’ electrical load. Applied Energy, 303:117594, 2021. doi:10.1016/j.apenergy.2021.117594.",
+  "year": 2021,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2021.117594",
+  "title": "Probabilistic load forecasting considering temporal correlation: Online models for the prediction of households’ electrical load"
+ },
+ "massidda2023": {
+  "text": "L. Massidda, and M. Marrocu. Total and thermal load forecasting in residential communities through probabilistic methods and causal machine learning. Applied Energy, 351:121783, 2023. doi:10.1016/j.apenergy.2023.121783.",
+  "year": 2023,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2023.121783",
+  "title": "Total and thermal load forecasting in residential communities through probabilistic methods and causal machine learning"
+ },
+ "ghimire2025": {
+  "text": "S. Ghimire, R. C. Deo, D. Casillas-Pérez, S. Salcedo‐Sanz, U. R. Acharya, and T. Dinh. Electricity demand uncertainty modeling with Temporal Convolution Neural Network models. Renewable and Sustainable Energy Reviews, 209:115097, 2025. doi:10.1016/j.rser.2024.115097.",
+  "year": 2025,
+  "venue": "Renewable and Sustainable Energy Reviews",
+  "doi": "10.1016/j.rser.2024.115097",
+  "title": "Electricity demand uncertainty modeling with Temporal Convolution Neural Network models"
+ },
+ "mashlakov2021": {
+  "text": "A. Mashlakov, T. Kuronen, L. T. Lensu, A. Kaarna, and S. Honkapuro. Assessing the performance of deep learning models for multivariate probabilistic energy forecasting. Applied Energy, 285:116405, 2021. doi:10.1016/j.apenergy.2020.116405.",
+  "year": 2021,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2020.116405",
+  "title": "Assessing the performance of deep learning models for multivariate probabilistic energy forecasting"
+ },
+ "gilbert2023": {
+  "text": "C. Gilbert, J. Browell, and B. Stephen. Probabilistic load forecasting for the low voltage network: Forecast fusion and daily peaks. Sustainable Energy, Grids and Networks, 34:100998, 2023. doi:10.1016/j.segan.2023.100998.",
+  "year": 2023,
+  "venue": "Sustainable Energy, Grids and Networks",
+  "doi": "10.1016/j.segan.2023.100998",
+  "title": "Probabilistic load forecasting for the low voltage network: Forecast fusion and daily peaks"
+ },
+ "jiangj2021": {
+  "text": "J. Jiang, Q. Kong, M. D. Plumbley, N. Gilbert, M. Hoogendoorn, and D. M. Roijers. Deep Learning-Based Energy Disaggregation and On/Off Detection of Household Appliances. ACM Transactions on Knowledge Discovery from Data, 15(3):1-21, 2021. doi:10.1145/3441300.",
+  "year": 2021,
+  "venue": "ACM Transactions on Knowledge Discovery from Data",
+  "doi": "10.1145/3441300",
+  "title": "Deep Learning-Based Energy Disaggregation and On/Off Detection of Household Appliances"
+ },
+ "cao2025": {
+  "text": "X. Cao, Q. Tao, Y. Zhou, L. Zhang, L. Zhang, D. Song, D. O. Wu, and C. Zhu. From Dense to Sparse: Event Response for Enhanced Residential Load Forecasting. IEEE Transactions on Instrumentation and Measurement, 74:1-12, 2025. doi:10.1109/TIM.2025.3544349.",
+  "year": 2025,
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "doi": "10.1109/TIM.2025.3544349",
+  "title": "From Dense to Sparse: Event Response for Enhanced Residential Load Forecasting"
+ },
+ "shajalal2024": {
+  "text": "M. Shajalal, A. Boden, and G. Stevens. ForecastExplainer: Explainable household energy demand forecasting by approximating shapley values using DeepLIFT. Technological Forecasting and Social Change, 206:123588, 2024. doi:10.1016/j.techfore.2024.123588.",
+  "year": 2024,
+  "venue": "Technological Forecasting and Social Change",
+  "doi": "10.1016/j.techfore.2024.123588",
+  "title": "ForecastExplainer: Explainable household energy demand forecasting by approximating shapley values using DeepLIFT"
+ },
+ "chatterjee2025": {
+  "text": "A. Chatterjee, and P. Heer. Non-Intrusive Load Monitoring (NILM) with very low-frequency data from smart meters in Switzerland. Energy and Buildings, 344:116002, 2025. doi:10.1016/j.enbuild.2025.116002.",
+  "year": 2025,
+  "venue": "Energy and Buildings",
+  "doi": "10.1016/j.enbuild.2025.116002",
+  "title": "Non-Intrusive Load Monitoring (NILM) with very low-frequency data from smart meters in Switzerland"
+ },
+ "lian2022": {
+  "text": "Y. Lian, Y. Jiang, C. N. Jones, and D. F. Opila. Scheduling Delays and Curtailment for Household Appliances With Deterministic Load Profiles Using MPC. IEEE Control Systems Letters, 6:3301-3306, 2022. doi:10.1109/LCSYS.2022.3183826.",
+  "year": 2022,
+  "venue": "IEEE Control Systems Letters",
+  "doi": "10.1109/LCSYS.2022.3183826",
+  "title": "Scheduling Delays and Curtailment for Household Appliances With Deterministic Load Profiles Using MPC"
+ },
+ "pashaki2027": {
+  "text": "S. A. Pashaki, S. Maleki, and A. Badiee. Capacity-aware residential incentive-based demand response through appliance-level load coordination. Energy and Buildings, 375:118561, 2027. doi:10.1016/j.enbuild.2026.118561.",
+  "year": 2027,
+  "venue": "Energy and Buildings",
+  "doi": "10.1016/j.enbuild.2026.118561",
+  "title": "Capacity-aware residential incentive-based demand response through appliance-level load coordination"
+ },
+ "scheduling2023": {
+  "text": "Y. Liu, H. Li, J. Zhu, Y. Lin, and W. Lei. Multi-objective optimal scheduling of household appliances for demand side management using a hybrid heuristic algorithm. Energy, 262:125460, 2023. doi:10.1016/j.energy.2022.125460.",
+  "year": 2023,
+  "venue": "Energy",
+  "doi": "10.1016/j.energy.2022.125460",
+  "title": "Multi-objective optimal scheduling of household appliances for demand side management using a hybrid heuristic algorithm"
+ },
+ "scheduling2025": {
+  "text": "Y. Chittemma, T. Kiran, and R. S. Naik. Optimized scheduling of residential appliances in smart homes for cost reduction and user comfort enhancement with peak-to-average ratio constraints and tariff schemes. Energy and Buildings, 345:116030, 2025. doi:10.1016/j.enbuild.2025.116030.",
+  "year": 2025,
+  "venue": "Energy and Buildings",
+  "doi": "10.1016/j.enbuild.2025.116030",
+  "title": "Optimized scheduling of residential appliances in smart homes for cost reduction and user comfort enhancement with peak-to-average ratio constraints and tariff schemes"
+ },
+ "waseem2021": {
+  "text": "M. Waseem, Z. Lin, S. Liu, Z. Zhang, T. Aziz, and D. Khan. Fuzzy compromised solution-based novel home appliances scheduling and demand response with optimal dispatch of distributed energy resources. Applied Energy, 290:116761, 2021. doi:10.1016/j.apenergy.2021.116761.",
+  "year": 2021,
+  "venue": "Applied Energy",
+  "doi": "10.1016/j.apenergy.2021.116761",
+  "title": "Fuzzy compromised solution-based novel home appliances scheduling and demand response with optimal dispatch of distributed energy resources"
+ }
+}
