@@ -70,7 +70,7 @@ add("t_closest", "Closest studies compared by data, assumptions, evaluation, fin
      ["Fu et al. [@fu2022]", "Utility load, North Carolina, six test years", "Monthly peak day and daily peak hour; action when probability exceeds 3%", "Share of peaks captured; battery cycles per year", "69 of 72 monthly peak days captured", "System level; exactly one peak per period is assumed"],
      ["Portase and Potolea [@portase2026]", "One public household dataset", "Peak identification with environmental sensors as activity proxies", "Peak forecasting error; simulated peak reduction", "Error falls by 29%; peak reduction up to 36.36%", "Needs extra sensors; gains are simulated"],
      ["This study", "UCI house, 1-minute data 2006-2010; ten Swiss houses with and ten without a water heater, 15-minute data 2023-2024", "Peak onset within 60 minutes; peak level fixed from training data; one alert per hour at most", "Event precision, missed peaks, lead time, chronological split, block bootstrap", "LightGBM forecast: 73.2% of onsets flagged at precision 0.602; 27.7% flagged 15+ minutes ahead; F1 0.661", "One country and two measurement setups; no weather or occupancy data"]],
-    note="The 'This study' row summarises results for the UCI house reported in Section 6; the Swiss results are reported in Section 6.9.",
+    note="The 'This study' row summarises results for the UCI house reported in Section 6; the Swiss results are reported in Section 7.",
     widths=[12, 14, 20, 17, 19, 18], font=6.8)
 
 # ---------------------------------------------------------------- UCI variables
@@ -122,7 +122,7 @@ for name, fold in (("Main", R), ("Replay", RP)):
 add("t_splits", "Chronological splits of the UCI data for the main experiment and for the replay with every split one year earlier.",
     ["Split", "Role", "First interval", "Last interval", "Intervals", "Valid", "Eligible", "Peak state", "Peak state, eligible", "Onsets", "Onsets/day"],
     splits_rows,
-    note="Peak state is the share of intervals whose window label is 1. Eligible intervals are armed and have a complete target window. Onsets per day are counted per calendar day of the split. The fitting block is the last part of training used for early stopping of LightGBM.",
+    note="Peak state is the share of intervals whose window label is 1. Eligible intervals are armed and have a complete target window. Onsets per day are counted per calendar day of the split. The fitting block is the earlier part of training used to fit the trees; the early stopping block is the last part of training, used for early stopping of LightGBM.",
     widths=[8, 14, 11, 11, 9, 8, 8, 8, 11, 8, 8], font=7.5)
 
 # ---------------------------------------------------------------- hyperparameters
@@ -228,13 +228,18 @@ add("t_replay", "Robustness: the main split (test Jan-Nov 2010, 646 onsets) and 
     widths=[25, 9, 11, 12, 11, 10, 12, 12], font=7.5)
 
 rows = []
-for m, L in SEEDS.items():
+for m in ("LightGBM forecast", "LightGBM classifier", "Lead-aware classifier", "MLP"):
+    L = SEEDS.get(m, [])
+    if not L:
+        continue
+    r = [x["f1"]["recall"] for x in L]
     rows.append([LABEL[m], f3(st.mean(x["f1"]["f1"] for x in L)), f3(st.stdev(x["f1"]["f1"] for x in L)),
                  f3(min(x["f1"]["f1"] for x in L)), f3(max(x["f1"]["f1"] for x in L)),
+                 pct(st.mean(r)), f"{100 * min(r):.1f}-{100 * max(r):.1f}%",
                  pct(st.mean(x["f1"]["recall15"] for x in L)), f3(st.mean(x["f1"]["precision"] for x in L))])
 add("t_seeds", "Variation over five random seeds (UCI test period, tuned thresholds).",
-    ["Model", "Mean F1", "SD of F1", "Min F1", "Max F1", "Mean 15+ min ahead", "Mean precision"], rows,
-    widths=[30, 10, 10, 10, 10, 16, 13])
+    ["Model", "Mean F1", "SD of F1", "Min F1", "Max F1", "Mean recall", "Recall range", "Mean 15+ min ahead", "Mean precision"], rows,
+    widths=[25, 8, 8, 8, 8, 10, 12, 12, 10], font=7.3)
 
 # ---------------------------------------------------------------- Swiss blocks
 def swiss_block(prefix, fname, group_title, tau_note):
@@ -323,7 +328,7 @@ add("t_datasets", "The two datasets used in the study.",
 rows = []
 for m in MODELS:
     first = True
-    for r, rl in (("fixed", "θ = τ"), ("budget", "budget 2/day"), ("f1", "best F1"), ("lead", "best F1, 15+ min")):
+    for r, rl in (("fixed", "θ = τ" if m not in ("Logistic", "MLP", "LightGBM classifier", "Lead-aware classifier") else "p = 0.5"), ("budget", "budget 2/day"), ("f1", "best F1"), ("lead", "best F1, 15+ min")):
         if r not in R["models"][m]:
             continue
         e = R["models"][m][r]
@@ -371,12 +376,18 @@ add("t_swiss_perhouse", "Per-house results of five models on the Swiss houses wi
     ["House", "Model", "Precision", "Recall", "Event F1", "15+ min ahead", "Alerts/day"], rows,
     widths=[10, 27, 12, 12, 12, 12, 12], font=7.0)
 
-add("tnw_all", "Pooled results of all models on the ten Swiss houses without a water heater (tuned thresholds).",
-    ["Model", "Precision", "Recall", "Event F1", "15+ min ahead", "30+ min ahead", "Alerts/day", "False alerts/day"],
-    [[LABEL[m], f3(SW_B["pooled"][f"{m}|f1"]["precision"]), f3(SW_B["pooled"][f"{m}|f1"]["recall"]), f3(SW_B["pooled"][f"{m}|f1"]["f1"]),
-      pct(SW_B["pooled"][f"{m}|f1"]["recall15"]), pct(SW_B["pooled"][f"{m}|f1"]["recall30"]), f2(SW_B["pooled"][f"{m}|f1"]["per_day"]),
-      f2(SW_B["pooled"][f"{m}|f1"]["false_per_day"])] for m in ("Persistence", "Climatology", "Ridge forecast", "Logistic", "LightGBM classifier", "Lead-aware classifier", "LightGBM forecast")],
-    widths=[25, 10, 9, 9, 12, 12, 10, 12])
+rows = []
+ids_b = list(SW_B["houses"])
+for mid in ids_b:
+    first = True
+    for m in ("Persistence", "Ridge forecast", "LightGBM forecast", "LightGBM classifier", "Lead-aware classifier"):
+        e = SW_B["houses"][mid]["models"][m]["f1"]
+        rows.append([mid if first else "", LABEL[m], f3(e["precision"]), f3(e["recall"]), f3(e["f1"]), pct(e["recall15"]), f2(e["per_day"])])
+        first = False
+
+add("tnw_all", "Per-house results of five models on the Swiss houses without a water heater (tuned thresholds).",
+    ["House", "Model", "Precision", "Recall", "Event F1", "15+ min ahead", "Alerts/day"], rows,
+    widths=[10, 27, 12, 12, 12, 12, 12], font=7.0)
 
 json.dump({"tables": T, "house_ids": ids, "house_ids_noewh": list(SW_B["houses"])}, open(HERE / "tables.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
 print("tables:", len(T))

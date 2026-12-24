@@ -16,7 +16,7 @@ Every feature is computed at the end of interval t from data that are already ob
 
 **Within-interval shape.** Three numbers describe the minutes inside interval t: the largest minute value, the standard deviation across the minutes and the last minute of the interval. They are the latest available information when the forecast is issued at the end of the interval. A high last minute means the interval ended at full power, and the next interval starts from there.
 
-**Previous days.** At the moment the forecast is issued, the value of the load 30, 45 or 60 minutes later is known for the same clock time on the previous day and seven days ago, because those days are in the past. We use the same clock time yesterday (d1), seven days ago (d7) and the mean over the last seven days (wk\_mean) for each of the four horizons. The weekly mean is a simple estimate of the typical load at that time of day and day type.
+**Previous days.** At the moment the forecast is issued, the value of the load 30, 45 or 60 minutes later is known for the same clock time on the previous day and seven days ago, because those days are in the past. We use the same clock time yesterday (d1), seven days ago (d7) and the mean over the last seven days (wk_mean_h1 to wk_mean_h4) for each of the four horizons. The weekly mean is a simple estimate of the typical load at that time of day and day type.
 
 **Calendar.** The clock time at which the forecast is issued, encoded as sine and cosine, the weekday, a weekend flag and the position of the day in the year describe the daily and seasonal rhythm of the house.
 
@@ -80,7 +80,7 @@ EQ: θ_{lead} = argmax_{θ} F1^{(15+)}_{val}(θ)  (17)
 
 **Rule "budget"** maximises recall under an alert budget of two notifications per day on validation data:
 
-EQ: θ_{budget} = argmax_{θ} { R_{val}(θ) : alerts/day_{val}(θ) ≤ 2 }  (18)
+EQ: θ_{budget} = argmax_{θ} R_{val}(θ) subject to alerts/day_{val}(θ) ≤ 2  (18)
 
 For the two forecast-based rules the threshold has a physical meaning in kW: it is the forecast level at which the resident is warned. For the budget rule the level is chosen so that the household receives at most two messages per day. In all rules the threshold is searched over 180 quantiles of the validation scores between the 30th and 99.9th percentile. The test period is touched only once per rule, with the threshold fixed in advance.
 
@@ -92,4 +92,4 @@ The result is a set of operating points of one model. A household that dislikes 
 
 Uncertainty is estimated with the weekly block bootstrap of Section 3.3. Differences between models or rules are reported as the bootstrap distribution of the paired difference, so the interval of the difference accounts for the fact that both systems were evaluated on the same weeks.
 
-Robustness is tested in four ways. First, the whole experiment is replayed with every split moved one year earlier: training 2006-2007, validation 2008, test 2009. Second, the three stochastic models are trained with five random seeds. Third, the features are ablated group by group. Fourth, the peak quantile q and the alert horizon H are varied, which changes how rare a peak is and how much notice an alert can give. The Swiss experiment repeats the whole procedure on twenty other houses, as described in Section 5.5.
+Robustness is tested in four ways. First, the whole experiment is replayed with every split moved one year earlier: training 2006-2007, validation 2008, test 2009. Second, the four stochastic models (LightGBM forecast, LightGBM classifier, lead-aware classifier and MLP) are trained with five random seeds. Third, the features are ablated group by group. Fourth, the peak quantile q and the alert horizon H are varied, which changes how rare a peak is and how much notice an alert can give. The Swiss experiment repeats the whole procedure on twenty other houses, as described in Section 5.5.

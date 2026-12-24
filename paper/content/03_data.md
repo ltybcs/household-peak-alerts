@@ -42,7 +42,7 @@ A 15-minute interval t is high if its mean power exceeds the peak level τ. The 
 
 EQ: p_{t} > τ  (1)
 
-EQ: a_{t} = 1 if p_{t-Δ_{q}+1} ≤ τ, …, p_{t} ≤ τ  (2)
+EQ: a_{t} = 1 if p_{t-Δq+1} ≤ τ, …, p_{t} ≤ τ  (2)
 
 EQ: o_{t} = 1 if p_{t} > τ and a_{t-1} = 1  (3)
 

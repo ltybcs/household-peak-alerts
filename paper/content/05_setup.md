@@ -15,7 +15,7 @@ The test period starts on 1 January 2010 and ends on 26 November 2010, where the
 Five rules protect the evaluation from data leakage:
 
 - The peak level τ is fixed on training data only.
-- Target windows are assigned to the split of their last interval, so an interval whose window reaches into the test period belongs to the test period only. All masks require the last target interval to lie before the end of the split.
+- An interval belongs to a split only when its whole target window lies inside that split: the last interval of the window must start before the split boundary. An interval whose window would cross a boundary is therefore excluded from both neighbouring splits.
 - Every feature is computed at the end of interval t from values up to t; the calendar features describe the time at which the forecast is issued, which is t + 15 minutes.
 - Imputation, standardisation and one-hot encoding are fitted inside each model pipeline on training data only.
 - The threshold is chosen on validation data and applied once to the test period. The same threshold is used for all bootstrap resamples.
@@ -34,16 +34,16 @@ Model settings are listed in [[T:t_hyper]]. They were fixed before the test peri
 
 [[TAB:t_hyper]]
 
-All experiments ran on one laptop with an Intel Core i7-12700H processor (14 cores, 20 logical threads), 32 GB of RAM and Windows 11 Pro. The code uses Python 3.14 with NumPy 2.5.3 [@harris2020], pandas 3.0.5, scikit-learn 1.10.0 [@pedregosa2011], LightGBM 4.7.0 [@ke2017] and Matplotlib 3.11 for figures. LightGBM was limited to two threads, so the timings below include no parallelism between models. The main split takes about 130 seconds for all nine models, the replay 120 seconds, the five-seed experiment about 220 seconds, the ablation about 270 seconds, the sensitivity analysis about 180 seconds and the bootstrap analysis 15 seconds. The Swiss experiment takes about 230 seconds per group of ten houses. The full study reproduces in under fifteen minutes on this machine.
+All experiments ran on one laptop with an Intel Core i7-12700H processor (14 cores, 20 logical threads), 32 GB of RAM and Windows 11 Pro. The code uses Python 3.14 with NumPy 2.5.3 [@harris2020], pandas 3.0.5, scikit-learn 1.10.0 [@pedregosa2011], LightGBM 4.7.0 [@ke2017] and Matplotlib 3.11 for figures. LightGBM was limited to two threads, so the timings below include no parallelism between models. The main split takes about 130 seconds for all nine models, the replay 120 seconds, the five-seed experiment about 320 seconds, the ablation about 270 seconds, the sensitivity analysis about 180 seconds and the bootstrap analysis 15 seconds. The Swiss experiment takes about 230 seconds per group of ten houses. The full study reproduces in about twenty-five minutes on this machine.
 
 ## 5.4 Code and reproducibility
 
-The repository contains five parts. `src/common.py` loads the UCI file, builds 15-minute intervals, features, targets, alert rules and evaluation functions. `src/models.py` contains all models. `src/run.py` runs one part of the UCI study (`main`, `replay`, `seeds`, `ablate`, `sens`) and writes `results/<part>.json` together with a pickle of scores. `src/analyze.py` runs the weekly block bootstrap and the analysis of missed peaks. `src/swiss.py` repeats the protocol on the Swiss houses. `src/figures.py` and `src/figures_swiss.py` draw all figures of this paper. The directory `paper/` contains the manuscript sources, the scripts that build the tables and the document, and the reference list; every number in every table is generated from `results/*.json`, so the manuscript and the results files cannot drift apart.
+The repository contains five parts. `src/common.py` loads the UCI file, builds 15-minute intervals, features, targets, alert rules and evaluation functions. `src/models.py` contains all models. `src/run.py` runs one part of the UCI study (`main`, `replay`, `seeds`, `ablate`, `sens`) and writes `results/<part>.json` together with a pickle of scores. `src/analyze.py` runs the weekly block bootstrap and the analysis of missed peaks. `src/replay_diff.py` repeats the bootstrap for the replay split and writes the paired differences to `results/replay_diff.json`. `src/swiss.py` repeats the protocol on the Swiss houses. `src/figures.py` and `src/figures_swiss.py` draw all figures of this paper. The directory `paper/` contains the manuscript sources, the scripts that build the tables and the document, and the reference list; every number in every table is generated from `results/*.json`, so the manuscript and the results files cannot drift apart.
 
 To reproduce the study, install the versions in `requirements.txt`, place `household_power_consumption.txt` in `data/`, download the Swiss dataset from Zenodo [@kaiser2026] as `data/dataset.zip`, and run:
 
 - `python src/run.py main`, then `replay`, `seeds`, `ablate`, `sens`;
-- `python src/analyze.py`;
+- `python src/analyze.py` and `python src/replay_diff.py`;
 - `python src/swiss.py ewh` and `python src/swiss.py noewh`;
 - `python src/figures.py` and `python src/figures_swiss.py`;
 - `python paper/make_tables.py` and `python paper/build_docx.py`.

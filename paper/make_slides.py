@@ -418,7 +418,7 @@ para(tf, [("Recent load & ramps", True, TEXT), (" (current, 2 h back, 1 h and 4 
           ("calendar", True, TEXT), (" (hour sin/cos, weekday, weekend, day of year)", False, TEXT)],
      size=11.8, spacing=1.07)
 tf = tb(s, 0.75, 5.85, 11.85, 0.9)
-bullets(tf, [("Leakage guard: ", "every feature is computed at the end of t from data up to t; target windows are assigned to the split of their last interval; scalers, imputers and trees are fitted on training data only; Swiss calendar features use local Zurich time.")],
+bullets(tf, [("Leakage guard: ", "every feature is computed at the end of t from data up to t; a target window that would cross a split boundary is excluded; scalers, imputers and trees are fitted on training data only; Swiss calendar features use local Zurich time.")],
         size=11.8, first=True)
 notes(s, "We compare two routes with identical features and rules. The forecast route predicts load in kW for four horizons and alerts on the maximum. "
          "The classification route predicts the peak probability directly, including a lead-aware label that ignores peaks starting in the next 15 minutes. "
@@ -491,9 +491,9 @@ for lab, k, unit in (("Recall", "recall", "pts"), ("Precision", "precision", "pt
     else:
         para(tf, f"{lab}:  {m:+.3f}  [{lo:+.3f}, {hi:+.3f}]", size=11.5, after=2)
 para(tf, "Alerts 1.43 → 2.38 per day; false alerts 0.37 → 0.95. At the early threshold (1.97 kW): 3.62 alerts per day.", size=10.8, italic=True, color=MUTED, before=5, spacing=1.05)
-tf = tb(s, 0.75, 6.25, 7.25, 0.6)
-para(tf, "The same trained model moves from cautious to aggressive with one number. The F1 gain is modest (+0.034); the gain in useful notice is large (×2).",
-     size=11.5, italic=True, color=MUTED, first=True)
+tf = tb(s, 0.75, 6.15, 7.25, 0.75)
+para(tf, "The same trained model moves from cautious to aggressive with one number. The F1 gain is modest (+0.034) and does not repeat in 2009 (+0.015 [−0.005, 0.036]); the gain in useful notice repeats (×2).",
+     size=11, italic=True, color=MUTED, first=True, spacing=1.05)
 notes(s, "With the physical peak level the forecast is cautious: precision 0.743, but only 54.2% of onsets found and 13.5% flagged 15 minutes ahead. "
          "A threshold tuned on 2009, 2.28 kW, finds 73.2% of onsets at precision 0.602; recall rises by 19 points and precision falls by 14, both clearly outside zero. "
          "Event F1 improves only slightly, from 0.627 to 0.661, but early warnings double and alerts grow from 1.4 to 2.4 per day. "
@@ -502,13 +502,13 @@ notes(s, "With the physical peak level the forecast is cautious: precision 0.743
 # ================================================================== 10. Result 2
 s = slide(WHITE)
 footer(s)
-header(s, "Result 2: forecast or classifier?", "Both routes are equivalent on event F1; gradient boosting clearly beats linear models and the baselines.")
+header(s, "Result 2: forecast or classifier?", "On 2010 the two routes are equivalent on event F1; in the 2009 replay the forecast leads by 0.045. Gradient boosting beats linear models in both.")
 pic(s, "fig06_model_comparison.png", 0.75, 1.65, 7.25)
 tf = tb(s, 8.3, 1.68, 4.32, 5.0)
 para(tf, "Test period, tuned F1 thresholds", size=13, bold=True, color=NAVY, first=True, after=6)
 bullets(tf, [
     ("LightGBM forecast: ", "F1 0.661 [0.636, 0.685]; classifier 0.651 [0.620, 0.680]."),
-    ("Difference: ", "+0.010 [−0.013, +0.033] — within noise. Forecast finds more onsets (+5.7 pts recall) at lower precision (−2.7 pts)."),
+    ("Difference: ", "+0.010 [−0.013, +0.033] — within noise on 2010. In 2009: +0.045 [0.028, 0.064]; classifier +8.5 pts early warnings."),
     ("Lead-aware classifier: ", "F1 0.553, but 34.5% of onsets flagged ≥15 min ahead instead of 24.5%."),
     ("Linear models: ", "logistic 0.519, Ridge 0.515, MLP 0.508."),
     ("Baselines: ", "persistence 0.397, climatology 0.305."),
@@ -517,8 +517,8 @@ bullets(tf, [
 tf = tb(s, 0.75, 6.2, 7.25, 0.6)
 para(tf, "Climatology reaches 40.2% early warnings, but at 5.8 alerts per day and precision 0.204: a clock can warn early, it cannot keep quiet.",
      size=11.5, italic=True, color=MUTED, first=True)
-notes(s, "Gradient boosting leads. The forecast and classifier versions cannot be separated: their F1 difference is 0.010 with an interval that crosses zero. "
-         "The forecast finds about six points more onsets, the classifier is slightly more precise and more conservative. "
+notes(s, "Gradient boosting leads. On the 2010 test year the forecast and classifier versions cannot be separated: their F1 difference is 0.010 with an interval that crosses zero. "
+         "In the 2009 replay the forecast has higher F1 by 0.045 and the classifier flags 8.5 points more onsets early. On 2010 the forecast finds about six points more onsets, the classifier is slightly more precise. "
          "The lead-aware classifier buys 10 points of early warnings but loses almost 10 points of F1, so it moves along the trade-off curve. "
          "Simple baselines are clearly worse, although climatology warns early too, at the price of six alerts a day.")
 
@@ -577,16 +577,16 @@ notes(s, "The two within-interval shape features dominate: the last minute and t
 s = slide(WHITE)
 footer(s)
 header(s, "Robustness: earlier year, seeds, feature set, definitions",
-       "The ranking holds; single F1 values move by at most 0.02 across seeds and by up to 0.05 in the replay split.")
+       "The ranking holds; F1 is stable across seeds, while recall and early warnings vary more.")
 r3 = [
     ("Replay split (test 2009)", BLUE,
-     [("LightGBM forecast: ", "F1 0.652, 25.1% early, 2.23 alerts/day."),
-      ("Classifier: ", "F1 0.606, 33.6% early; Ridge 0.517; persistence 0.417."),
-      "Same ranking as the main split."]),
+     [("Routes: ", "forecast F1 0.652 vs classifier 0.606, +0.045 [0.028, 0.064]; classifier +8.5 pts early (33.6% vs 25.1%)."),
+      ("Tuning the threshold: ", "F1 +0.015 [\u22120.005, 0.036] \u2014 not confirmed; recall +13.5 and early +11.6 pts repeat."),
+      "Ridge 0.517, persistence 0.417, climatology 0.338: ranking intact."]),
     ("Five random seeds", GREEN,
-     [("Classifier: ", "F1 0.643 ± 0.008 (range 0.632–0.651)."),
-      ("Lead-aware: ", "0.548 ± 0.006; MLP 0.517 ± 0.007."),
-      "Model gaps above 0.02 are real; the 0.010 gap between routes is not."]),
+     [("LGBM forecast: ", "F1 0.658 (SD 0.002); recall 70.3% (66.3\u201373.2%); early 25.4% (22.3\u201327.7%)."),
+      ("Classifier: ", "F1 0.643 \u00b1 0.008; lead-aware 0.548; MLP 0.517."),
+      "Main run (seed 0) is at the favourable end for recall and early warnings."]),
     ("Sensitivity to setting", ORANGE,
      [("q = 0.85: ", "F1 0.654, 33.3% early; q = 0.95: F1 0.519, 22.2% early."),
       ("H = 30 min: ", "F1 0.613, 15.0% early."),
@@ -594,19 +594,22 @@ r3 = [
 ]
 xx = 0.75
 for title, acc, items in r3:
-    card(s, xx, 1.62, 3.78, 2.15, title, items, accent=acc, title_size=13.5, body_size=11.5)
+    card(s, xx, 1.62, 3.78, 2.42, title, items, accent=acc, title_size=13, body_size=10.2)
     xx += 4.03
-pic(s, "fig11_sensitivity.png", 0.75, 3.98, 7.25)
-tf = tb(s, 8.3, 4.0, 4.32, 2.4)
+pic(s, "fig11_sensitivity.png", 0.75, 4.15, 7.25)
+tf = tb(s, 8.3, 4.18, 4.32, 2.5)
 para(tf, "How to read the tests", size=12.5, bold=True, color=NAVY, first=True, after=5)
 bullets(tf, [
-    ("Replay: ", "all splits one year earlier; the tuned-threshold gain and the model ranking do not depend on the test year."),
+    ("Replay: ", "the ranking and the recall gain hold; the F1 gain of tuning and the route equivalence do not repeat."),
+    ("Seeds: ", "F1 is stable; recall and early warnings span several points across runs."),
     ("Sensitivity: ", "rarer peaks are harder; a longer window raises early warnings because more onsets fall inside it."),
     ("Uncertainty: ", "95% intervals from 4,000 weekly block-bootstrap resamples."),
-], size=11.2, gap=5)
-notes(s, "We tested robustness four ways. In the replay split, with every date moved one year earlier, the ranking and the pattern are the same. "
-         "With five random seeds the standard deviation of F1 is about 0.008, so differences larger than 0.02 are real, while the 0.010 gap between the two routes is not. "
-         "Changing the peak quantile or the alert horizon moves the absolute level, but the ordering of models is stable. "
+], size=10.4, gap=4)
+notes(s, "We tested robustness four ways. In the replay split, with every date moved one year earlier, the model ranking is the same. "
+         "Two claims do not repeat there: the forecast is better than the classifier by 0.045 of F1, and the classifier flags 8.5 points more onsets early; "
+         "the F1 gain from tuning the threshold is only plus 0.015 with an interval that crosses zero, while the recall and early-warning gains repeat. "
+         "With five random seeds the F1 is stable, SD 0.002 for the forecast, but recall ranges from 66 to 73 percent and early warnings from 22 to 28 percent; "
+         "the main run is at the favourable end. Changing the peak quantile or the alert horizon moves the absolute level, but the ordering of models is stable. "
          "All intervals in the paper are 95% weekly block-bootstrap intervals from 4000 resamples.")
 
 # ================================================================== 14. Swiss dataset
@@ -639,33 +642,34 @@ notes(s, "The second dataset is from Kaiser et al., 2026, on Zenodo. We select s
 # ================================================================== 15. Swiss results
 s = slide(WHITE)
 footer(s)
-header(s, "Swiss houses: same ranking, lower F1, huge spread",
-       "Mean F1 0.60 with water heaters and 0.49 without, against 0.66 on the UCI house — close to the 0.52 predicted without sub-meters.")
+header(s, "Swiss houses: lower F1, huge spread, learned models still ahead",
+       "Mean F1 0.60 with water heaters and 0.49 without, against 0.66 on the UCI house \u2014 close to the 0.52 predicted without sub-meters.")
 pic(s, "fig13_swiss_f1.png", 0.75, 1.62, 5.62)
 pic(s, "fig14_swiss_models.png", 6.72, 1.62, 5.88)
 hline(s, 0.75, 4.98, 11.85, color=RGBColor(0xC9, 0xCF, 0xD6))
 cols = [
     ("Pooled event F1", BLUE,
-     ["A (water heater): classifier 0.613 · forecast θ=τ 0.605 · forecast tuned 0.544 · persistence 0.321",
-      "B (no heater): logistic 0.508 · Ridge 0.500 · forecast 0.485 · classifier 0.482 · persistence 0.384"]),
+     ["A (water heater): classifier 0.613 \u00b7 forecast \u03b8=\u03c4 0.605 \u00b7 forecast tuned 0.544 \u00b7 persistence 0.321",
+      "B (no heater): logistic 0.508 \u00b7 Ridge 0.500 \u00b7 forecast 0.485 \u00b7 classifier 0.482 \u00b7 persistence 0.384"]),
     ("Thresholds behave differently", ORANGE,
      ["In A the defaults win: classifier p=0.5 gives F1 0.638 at 1.83 alerts/day.",
-      "Validation-tuned thresholds over-alert in houses 130663 and 132967 (9–14 alerts/day); θ=τ sends zero alerts in 130663 and 132256."]),
-    ("Transferred findings", GREEN,
-     ["Learned models beat persistence and climatology in both groups.",
-      "Early warnings are 40–47% of onsets (vs 25–28% on UCI), at lower precision.",
-      "Spread: per-house F1 0.17–0.95; lead-aware label adds nothing here."]),
+      "Validation-tuned thresholds over-alert in houses 130663 and 132967 (9\u201314 alerts/day); \u03b8=\u03c4 sends zero alerts in 130663 and 132256."]),
+    ("What transfers, and what does not", GREEN,
+     ["Learned models beat persistence and climatology in pooled F1 in both groups.",
+      "Not in every house: forecast is below persistence in 4 of 20 houses (199529, 132967, 142999, 132256) and below climatology in 152807.",
+      "Early warnings 40\u201347% (vs 25\u201328% on UCI), at lower precision; spread 0.17\u20130.95; lead-aware label adds nothing."]),
 ]
 xx = 0.75
 for head, col, items in cols:
-    rect(s, xx, 5.12, 3.78, 1.5, PALE)
-    rect(s, xx, 5.12, 0.09, 1.5, col)
-    tf = tb(s, xx + 0.22, 5.2, 3.47, 1.38)
-    para(tf, head, size=12, bold=True, color=NAVY, first=True, after=2)
+    rect(s, xx, 5.12, 3.78, 1.62, PALE)
+    rect(s, xx, 5.12, 0.09, 1.62, col)
+    tf = tb(s, xx + 0.22, 5.19, 3.47, 1.52)
+    para(tf, head, size=11.6, bold=True, color=NAVY, first=True, after=2)
     for it in items:
-        para(tf, it, size=10.2, after=2, spacing=1.0)
+        para(tf, it, size=9.7, after=2, spacing=1.0)
     xx += 4.03
-notes(s, "The Swiss experiment repeats the whole protocol per house. The qualitative ranking transfers: learned models beat persistence and climatology in both groups. "
+notes(s, "The Swiss experiment repeats the whole protocol per house. The qualitative ranking transfers in pooled form: learned models beat persistence and climatology in both groups. "
+         "The advantage is not uniform by house: the forecast is below persistence in four of the twenty houses and below climatology in one. "
          "The level is lower than on the UCI house, 0.61 pooled with water heaters and 0.48 to 0.51 without, which is close to the 0.52 predicted by the sub-meter ablation. "
          "Early warnings are far more common, 40 to 47 percent, because scheduled water heaters and slower accumulation make peaks predictable; precision is lower. "
          "The spread between houses is huge, from 0.17 to 0.95. And the tuned thresholds, chosen on half a year, over-alerted in two houses, while the physical level sent no alerts in two others.")
@@ -690,39 +694,38 @@ notes(s, "The main limitation is data: one old house in fine resolution and twen
          "The Swiss tuned thresholds show that half a year of validation is a thin basis after a seasonal shift. "
          "And the evaluation is offline: we did not measure how residents react to an alert.")
 
-# ================================================================== 17. Changes after proposal
+# ================================================================== 17. Feedback and changes
 s = slide(WHITE)
 footer(s)
-header(s, "From the proposal to the final manuscript", "What changed after the proposal and in response to review.")
-items = [
-    ("Second dataset added. ", "20 Swiss single-family houses from a 2026 Zenodo dataset (2023–2024, 15-minute, one meter), in two groups with and without an electric water heater. It tests transfer and the single-meter setting."),
-    ("Evaluation widened. ", "Event-level onset scoring with warning lead time, missed peaks, alerts per day, and a per-house, mean and pooled view for the Swiss data."),
-    ("Threshold treated as a policy. ", "Four rules: physical level, best event F1, early-warning F1, and a budget of at most two alerts per day. Thresholds are tuned per house on the Swiss data."),
-    ("Uncertainty and robustness added. ", "Weekly block bootstrap with paired differences, replay split, five random seeds, feature ablation, sensitivity to q and H."),
-    ("Manuscript and code completed. ", "35 pages, 14 figures, 28 tables, 50 references (38 peer-reviewed journal articles 2021+). All numbers are generated from result files; the README gives the commands."),
-    ("Details fixed. ", "Corresponding author e-mail filled in; repository link and data availability statement included in the Declarations."),
+header(s, "Feedback: comment, change, location in the paper", "How each comment on the first version was answered in the revised manuscript.")
+rows = [
+    ["Seed stability shown only for classifiers and MLP", "Added LightGBM forecast over 5 seeds: F1 0.658 (stable), recall 70.3% (66.3\u201373.2%), early 25.4%", "Sec. 6.7, Table 9, Abstract"],
+    ["\u201cRoutes are equivalent\u201d does not hold in 2009", "Claim limited to 2010; replay reported: forecast +0.045 F1, classifier +8.5 pts early warnings", "Sec. 6.7, 8.1; Slides 10, 13, 18"],
+    ["F1 gain of tuned threshold not confirmed in 2009", "Replay gain +0.015 [\u22120.005, 0.036] reported; recall and early-warning gains kept", "Sec. 6.7, 8.1; Slide 9"],
+    ["\u201cLearned models beat baselines on all 20 houses\u201d", "Corrected to pooled group result; forecast below persistence in 4 houses, climatology in 1", "Sec. 7.6; Slides 15, 18"],
+    ["Highlights: threshold \u201cmore important than model family\u201d", "Reworded: tuning adds 0.034 F1, linear to boosting about 0.14", "Highlights, Sec. 8.1"],
+    ["Numeric and wording errors (8.1, 7.4, 7.3, 6.6, 8.5, 5.1)", "All checked against the result files and corrected", "Sec. 5.1, 6.6, 7.3, 7.4, 8.1, 8.5, 9.2"],
+    ["Table notes 1 and 9; Tables 26 and 28; reference [2]", "Section 7, fitting and stopping blocks, p = 0.5 for classifiers, per-house group B table, full author names", "Tables 1, 9, 26, 28; Ref. [2]"],
+    ["Equations (2) and (18), wk_mean, code backticks", "Equations rewritten and the Word build now sets code in monospace", "Sec. 3.2, 4.1, 4.4, 5.4"],
+    ["AI-use disclosure missing", "Added Use of AI Tools statement; authors checked all output and take full responsibility", "Declarations"],
 ]
-tf = tb(s, 0.75, 1.65, 11.85, 5.1)
-yy = 1.65
-for lead, rest in items:
-    rect(s, 0.75, yy + 0.06, 0.09, 0.62, BLUE)
-    tfx = tb(s, 1.05, yy, 11.4, 0.85)
-    para(tfx, [(lead, True, NAVY), (rest, False, TEXT)], size=13, first=True, spacing=1.06)
-    yy += 0.86
-notes(s, "Compared with the proposal, the biggest change is the second dataset: twenty recent Swiss houses that test transfer and the single-meter case. "
-         "The evaluation now includes lead time and per-house analysis, the threshold is studied as four explicit rules, and we added bootstrap uncertainty and four robustness tests. "
-         "The final manuscript has 35 pages, 14 figures, 28 tables and 50 references, with every number generated from the result files. "
-         "We also completed the declarations and the reproducibility instructions.")
+ptable(s, 0.75, 1.55, 11.85, [3.55, 5.25, 3.05], rows,
+       header=["Comment", "What we changed", "Where in the paper"], font=9.1, row_h=0.49, head_h=0.36)
+notes(s, "This slide lists the comments on the first version and what was done about each one. "
+         "The main scientific corrections are three: the seed check now includes the LightGBM forecast, the equivalence of the two routes is limited to the 2010 test year, "
+         "and the gain in F1 from tuning the threshold is reported as not confirmed in 2009. "
+         "For the Swiss houses, the claim is limited to pooled group results, because the forecast loses to persistence in four houses and to climatology in one. "
+         "The Highlights wording, the remaining numbers, the table notes, the formatting and the AI-use disclosure were also corrected; the last column gives the section.")
 
 # ================================================================== 18. Conclusions
 s = slide(WHITE)
 footer(s)
-header(s, "Conclusions", "Answer: a one-hour forecast gives useful notice of peak onsets — more often with tuned thresholds and predictable loads, rarely at 30+ minutes.")
+header(s, "Conclusions", "Answer: a one-hour forecast gives useful notice of peak onsets \u2014 more often with tuned thresholds and predictable loads, rarely at 30+ minutes.")
 concl = [
-    ("1", "The threshold is a policy.", "θ 2.61 → 2.28 kW: recall 54.2% → 73.2%, precision 74.3% → 60.2%, early warnings 13.5% → 27.7%. Event F1 gain is modest: 0.627 → 0.661.", BLUE),
-    ("2", "The route is not the issue.", "LightGBM forecast 0.661 vs classifier 0.651 [−0.013, +0.033]. The lead-aware label buys early warnings (34.5%) and loses F1 (0.553).", GREEN),
+    ("1", "The threshold is a policy.", "\u03b8 2.61 \u2192 2.28 kW: recall 54.2% \u2192 73.2%, precision 74.3% \u2192 60.2%, early warnings 13.5% \u2192 27.7%. Event F1 gain is modest (0.627 \u2192 0.661) and not confirmed in 2009.", BLUE),
+    ("2", "The route is not the issue on 2010.", "LightGBM forecast 0.661 vs classifier 0.651 [\u22120.013, +0.033]; in 2009 the forecast leads (+0.045). Lead-aware label buys early warnings (34.5%) and loses F1 (0.553).", GREEN),
     ("3", "Time is the bottleneck.", "45.5% of onsets flagged at 0 min, 26.8% missed. Missed peaks start from 1.46 kW and jump 1.72 kW in one interval.", ORANGE),
-    ("4", "Transfer is partial.", "Same ranking on 20 Swiss houses; F1 0.60 / 0.49; 40–47% early warnings; calibrated and monitored per household.", NAVY),
+    ("4", "Transfer is partial.", "Learned models beat the baselines in pooled F1 on 20 Swiss houses; F1 0.60 / 0.49; 40\u201347% early warnings; calibrate and monitor per household.", NAVY),
 ]
 xx = 0.75
 for num, head, body, col in concl:
@@ -730,8 +733,8 @@ for num, head, body, col in concl:
     rect(s, xx, 1.68, 2.85, 0.07, col)
     tf = tb(s, xx + 0.2, 1.88, 2.45, 3.2)
     para(tf, num, size=26, bold=True, color=col, first=True, after=2)
-    para(tf, head, size=14, bold=True, color=NAVY, after=6, spacing=1.02)
-    para(tf, body, size=11.8, color=TEXT, spacing=1.07)
+    para(tf, head, size=13.5, bold=True, color=NAVY, after=6, spacing=1.02)
+    para(tf, body, size=11.4, color=TEXT, spacing=1.06)
     xx += 3.0
 rect(s, 0.75, 5.55, 11.85, 1.15, NAVY)
 tf = tb(s, 1.0, 5.68, 11.4, 0.95, anchor=MSO_ANCHOR.MIDDLE)
@@ -741,10 +744,10 @@ para(tf, [("Practical message: ", True, ORANGE),
 para(tf, [("Future work: ", True, LBLUE),
           ("weather, occupancy and appliance schedules; per-house calibration; testing alerts with residents.", False, PALEBLUE)],
      size=12, before=3)
-notes(s, "To conclude. First, the threshold is a policy: it moves recall by 19 points and doubles good warnings, while F1 changes little. "
-         "Second, the forecast and classification routes are equivalent; the lead-aware label trades F1 for earlier warnings. "
+notes(s, "To conclude. First, the threshold is a policy: it moves recall by 19 points and doubles good warnings, while the F1 gain is small and not confirmed in 2009. "
+         "Second, on the 2010 test year the forecast and classification routes are equivalent, but in 2009 the forecast leads by 0.045 of F1; the lead-aware label trades F1 for earlier warnings. "
          "Third, time is the bottleneck: most detected peaks are flagged at the last interval, and a quarter is missed because a single appliance switches on. "
-         "Fourth, transfer is partial: the ranking holds on twenty Swiss houses, the level is lower, early warnings are more frequent, and calibration must be per house.")
+         "Fourth, transfer is partial: learned models beat the baselines in pooled F1 on twenty Swiss houses, the level is lower, early warnings are more frequent, and calibration must be per house.")
 
 # ================================================================== 19. References
 s = slide(WHITE)

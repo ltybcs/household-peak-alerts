@@ -133,9 +133,17 @@ def add_runs(par, text, size=None, bold=False, italic=False, color=None, font=SE
                     r.font.superscript = True
                 r._element.rPr.rFonts.set(qn("w:eastAsia"), SERIF)
             continue
-        tokens = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", seg)
+        tokens = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)", seg)
         for tok in tokens:
             if not tok:
+                continue
+            if tok.startswith("`") and tok.endswith("`") and len(tok) > 2:
+                r = par.add_run(tok[1:-1])
+                r.font.name = "Consolas"
+                r.font.size = Pt(size - 0.5 if size else 9.5)
+                r.font.bold = bold
+                r.font.italic = italic
+                r._element.rPr.rFonts.set(qn("w:eastAsia"), "Consolas")
                 continue
             b, it = bold, italic
             if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:

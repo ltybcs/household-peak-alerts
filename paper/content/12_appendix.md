@@ -22,7 +22,7 @@ The features of the UCI study are listed in [[T:t_feature_list]] with their mean
 
 [[TAB:t_all_rules]]
 
-[[T:t_swiss_perhouse]] gives the per-house detail behind [[T:tsw_main]] for the five main models on the houses with a water heater, and [[T:tnw_all]] repeats the pooled model table of the houses without a water heater.
+[[T:t_swiss_perhouse]] gives the per-house detail behind [[T:tsw_main]] for the five main models on the houses with a water heater, and [[T:tnw_all]] gives the same per-house detail behind [[T:tnw_main]] for the houses without a water heater.
 
 [[TAB:t_swiss_perhouse]]
 

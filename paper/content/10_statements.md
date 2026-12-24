@@ -16,6 +16,10 @@ This research received no external funding. The computations were performed on t
 
 D. Polezhaev: conceptualisation, methodology, software, formal analysis, writing of the original draft. D. Kylyshbekov: data curation, software, validation, visualisation, review and editing. D. Kossymzhanova: methodology, investigation, writing of the review and editing. All authors read and approved the final manuscript.
 
+## Use of AI Tools
+
+During the preparation of this work the authors used an AI-based coding assistant (Freebuff coding agent) to draft parts of the analysis code, the scripts that build the tables and the manuscript, and to edit the language of the text. The authors checked the generated code and text, re-ran the full pipeline, and verified every number in the tables against the result files. The authors take full responsibility for the content of the manuscript.
+
 ## Data and Code Availability
 
 The UCI data are publicly available from the UCI Machine Learning Repository [@hebrail]. The Swiss smart-meter data are publicly available on Zenodo at https://doi.org/10.5281/zenodo.21398769 [@kaiser2026]. The analysis code, the result files from which every table and figure is generated, and the sources of this manuscript are available in the project repository: https://github.com/ltybcs/household-peak-alerts. The repository contains the experimental pipeline for both datasets (`src/`), the raw result files (`results/`), the figures (`figures/`), the scripts that build the tables and the manuscript (`paper/`), and a README with the exact commands that reproduce the study.

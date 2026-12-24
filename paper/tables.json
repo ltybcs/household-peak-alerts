@@ -203,7 +203,7 @@
      "One country and two measurement setups; no weather or occupancy data"
     ]
    ],
-   "note": "The 'This study' row summarises results for the UCI house reported in Section 6; the Swiss results are reported in Section 6.9.",
+   "note": "The 'This study' row summarises results for the UCI house reported in Section 6; the Swiss results are reported in Section 7.",
    "widths": [
     12,
     14,
@@ -569,7 +569,7 @@
      "2.00"
     ]
    ],
-   "note": "Peak state is the share of intervals whose window label is 1. Eligible intervals are armed and have a complete target window. Onsets per day are counted per calendar day of the split. The fitting block is the last part of training used for early stopping of LightGBM.",
+   "note": "Peak state is the share of intervals whose window label is 1. Eligible intervals are armed and have a complete target window. Onsets per day are counted per calendar day of the split. The fitting block is the earlier part of training used to fit the trees; the early stopping block is the last part of training, used for early stopping of LightGBM.",
    "widths": [
     8,
     14,
@@ -1318,16 +1318,31 @@
     "SD of F1",
     "Min F1",
     "Max F1",
+    "Mean recall",
+    "Recall range",
     "Mean 15+ min ahead",
     "Mean precision"
    ],
    "rows": [
+    [
+     "LightGBM forecast",
+     "0.658",
+     "0.002",
+     "0.654",
+     "0.661",
+     "70.3%",
+     "66.3-73.2%",
+     "25.4%",
+     "0.619"
+    ],
     [
      "LightGBM classifier",
      "0.643",
      "0.008",
      "0.632",
      "0.651",
+     "64.1%",
+     "59.9-67.5%",
      "22.6%",
      "0.647"
     ],
@@ -1337,6 +1352,8 @@
      "0.006",
      "0.540",
      "0.555",
+     "59.7%",
+     "54.8-63.6%",
      "32.3%",
      "0.508"
     ],
@@ -1346,21 +1363,25 @@
      "0.007",
      "0.508",
      "0.525",
+     "55.1%",
+     "51.5-62.1%",
      "22.3%",
      "0.490"
     ]
    ],
    "note": "",
    "widths": [
-    30,
+    25,
+    8,
+    8,
+    8,
+    8,
     10,
-    10,
-    10,
-    10,
-    16,
-    13
+    12,
+    12,
+    10
    ],
-   "font": 8.0
+   "font": 7.3
   },
   "tsw_houses": {
    "caption": "The ten Swiss single-family houses with an electric water heater used in the second experiment.",
@@ -2647,7 +2668,7 @@
     ],
     [
      "Logistic regression",
-     "θ = τ",
+     "p = 0.5",
      "0.500",
      "0.576",
      "0.392",
@@ -2699,7 +2720,7 @@
     ],
     [
      "MLP classifier (64, 32)",
-     "θ = τ",
+     "p = 0.5",
      "0.500",
      "0.487",
      "0.512",
@@ -2751,7 +2772,7 @@
     ],
     [
      "LightGBM classifier",
-     "θ = τ",
+     "p = 0.5",
      "0.500",
      "0.600",
      "0.690",
@@ -2803,7 +2824,7 @@
     ],
     [
      "Lead-aware classifier",
-     "θ = τ",
+     "p = 0.5",
      "0.500",
      "0.618",
      "0.381",
@@ -3618,101 +3639,479 @@
    "font": 7.0
   },
   "tnw_all": {
-   "caption": "Pooled results of all models on the ten Swiss houses without a water heater (tuned thresholds).",
+   "caption": "Per-house results of five models on the Swiss houses without a water heater (tuned thresholds).",
    "header": [
+    "House",
     "Model",
     "Precision",
     "Recall",
     "Event F1",
     "15+ min ahead",
-    "30+ min ahead",
-    "Alerts/day",
-    "False alerts/day"
+    "Alerts/day"
    ],
    "rows": [
     [
+     "132967",
      "Persistence",
-     "0.277",
-     "0.626",
-     "0.384",
-     "34.5%",
-     "23.2%",
-     "5.31",
-     "3.84"
+     "0.129",
+     "0.843",
+     "0.224",
+     "42.7%",
+     "10.39"
     ],
     [
-     "Climatology (clock time, day type)",
-     "0.219",
-     "0.627",
-     "0.324",
-     "48.2%",
-     "35.5%",
-     "6.76",
-     "5.28"
-    ],
-    [
+     "",
      "Ridge forecast",
-     "0.432",
-     "0.594",
-     "0.500",
-     "42.4%",
-     "32.3%",
-     "3.24",
-     "1.84"
+     "0.181",
+     "0.392",
+     "0.248",
+     "16.4%",
+     "3.46"
     ],
     [
-     "Logistic regression",
-     "0.437",
-     "0.605",
-     "0.508",
-     "43.5%",
-     "32.9%",
-     "3.26",
-     "1.84"
-    ],
-    [
-     "LightGBM classifier",
-     "0.386",
-     "0.641",
-     "0.482",
-     "44.6%",
-     "33.5%",
-     "3.91",
-     "2.40"
-    ],
-    [
-     "Lead-aware classifier",
-     "0.343",
-     "0.642",
-     "0.447",
-     "48.3%",
-     "36.5%",
-     "4.42",
-     "2.90"
-    ],
-    [
+     "",
      "LightGBM forecast",
-     "0.397",
-     "0.624",
-     "0.485",
-     "40.6%",
-     "30.5%",
-     "3.71",
-     "2.24"
+     "0.104",
+     "0.522",
+     "0.173",
+     "19.1%",
+     "8.01"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.067",
+     "0.382",
+     "0.114",
+     "18.4%",
+     "9.04"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.054",
+     "0.362",
+     "0.094",
+     "28.3%",
+     "10.62"
+    ],
+    [
+     "142999",
+     "Persistence",
+     "0.388",
+     "0.735",
+     "0.508",
+     "29.8%",
+     "5.88"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.412",
+     "0.495",
+     "0.450",
+     "22.8%",
+     "3.72"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.419",
+     "0.535",
+     "0.470",
+     "22.8%",
+     "3.96"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.420",
+     "0.535",
+     "0.470",
+     "24.2%",
+     "3.95"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.391",
+     "0.518",
+     "0.445",
+     "29.8%",
+     "4.10"
+    ],
+    [
+     "132256",
+     "Persistence",
+     "0.341",
+     "0.459",
+     "0.391",
+     "17.2%",
+     "1.15"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.398",
+     "0.459",
+     "0.426",
+     "32.5%",
+     "0.98"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.368",
+     "0.318",
+     "0.341",
+     "13.4%",
+     "0.74"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.354",
+     "0.401",
+     "0.376",
+     "16.6%",
+     "0.97"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.341",
+     "0.280",
+     "0.308",
+     "14.6%",
+     "0.70"
+    ],
+    [
+     "168165",
+     "Persistence",
+     "0.257",
+     "0.346",
+     "0.295",
+     "12.0%",
+     "1.40"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.419",
+     "0.639",
+     "0.506",
+     "47.6%",
+     "1.58"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.450",
+     "0.613",
+     "0.519",
+     "46.6%",
+     "1.41"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.416",
+     "0.644",
+     "0.505",
+     "48.2%",
+     "1.61"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.430",
+     "0.576",
+     "0.492",
+     "46.6%",
+     "1.39"
+    ],
+    [
+     "144492",
+     "Persistence",
+     "0.266",
+     "0.581",
+     "0.365",
+     "36.1%",
+     "4.47"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.530",
+     "0.565",
+     "0.547",
+     "37.4%",
+     "2.18"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.574",
+     "0.493",
+     "0.531",
+     "32.4%",
+     "1.76"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.661",
+     "0.480",
+     "0.556",
+     "34.0%",
+     "1.49"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.686",
+     "0.446",
+     "0.540",
+     "35.0%",
+     "1.33"
+    ],
+    [
+     "188093",
+     "Persistence",
+     "0.411",
+     "0.875",
+     "0.559",
+     "57.1%",
+     "10.99"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.435",
+     "0.872",
+     "0.580",
+     "58.9%",
+     "10.35"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.474",
+     "0.777",
+     "0.589",
+     "49.5%",
+     "8.46"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.499",
+     "0.732",
+     "0.593",
+     "50.9%",
+     "7.58"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.400",
+     "0.858",
+     "0.546",
+     "60.9%",
+     "11.07"
+    ],
+    [
+     "107448",
+     "Persistence",
+     "0.267",
+     "0.465",
+     "0.339",
+     "24.3%",
+     "4.22"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.876",
+     "0.427",
+     "0.574",
+     "40.9%",
+     "1.18"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.617",
+     "0.492",
+     "0.547",
+     "42.7%",
+     "1.93"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.640",
+     "0.688",
+     "0.663",
+     "57.1%",
+     "2.60"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.533",
+     "0.744",
+     "0.621",
+     "62.0%",
+     "3.38"
+    ],
+    [
+     "105366",
+     "Persistence",
+     "0.195",
+     "0.577",
+     "0.292",
+     "38.5%",
+     "6.37"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.251",
+     "0.569",
+     "0.349",
+     "40.8%",
+     "4.89"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.257",
+     "0.554",
+     "0.351",
+     "39.5%",
+     "4.65"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.252",
+     "0.718",
+     "0.373",
+     "48.1%",
+     "6.15"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.228",
+     "0.680",
+     "0.341",
+     "47.4%",
+     "6.45"
+    ],
+    [
+     "139410",
+     "Persistence",
+     "0.251",
+     "0.353",
+     "0.294",
+     "14.9%",
+     "3.55"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.758",
+     "0.580",
+     "0.657",
+     "54.5%",
+     "1.93"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.662",
+     "0.810",
+     "0.729",
+     "61.4%",
+     "3.09"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.715",
+     "0.828",
+     "0.767",
+     "68.3%",
+     "2.92"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.782",
+     "0.733",
+     "0.756",
+     "65.9%",
+     "2.36"
+    ],
+    [
+     "191701",
+     "Persistence",
+     "0.296",
+     "0.522",
+     "0.378",
+     "28.8%",
+     "4.62"
+    ],
+    [
+     "",
+     "Ridge forecast",
+     "0.668",
+     "0.528",
+     "0.590",
+     "45.1%",
+     "2.08"
+    ],
+    [
+     "",
+     "LightGBM forecast",
+     "0.610",
+     "0.702",
+     "0.653",
+     "49.3%",
+     "3.02"
+    ],
+    [
+     "",
+     "LightGBM classifier",
+     "0.629",
+     "0.660",
+     "0.644",
+     "51.1%",
+     "2.76"
+    ],
+    [
+     "",
+     "Lead-aware classifier",
+     "0.608",
+     "0.625",
+     "0.616",
+     "51.1%",
+     "2.70"
     ]
    ],
    "note": "",
    "widths": [
-    25,
     10,
-    9,
-    9,
+    27,
     12,
     12,
-    10,
+    12,
+    12,
     12
    ],
-   "font": 8.0
+   "font": 7.0
   }
  },
  "house_ids": [

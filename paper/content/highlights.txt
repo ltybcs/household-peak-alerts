@@ -1,3 +1,5 @@
-Peak alerts are scored as events: detection of onsets, missed peaks and warning lead time on 15-minute load data.
-A LightGBM forecast detects 73% of peak onsets at a precision of 0.60; 28% of onsets are flagged at least 15 minutes ahead, 27% are missed.
-On 20 Swiss houses the mean event F1 is 0.60 with and 0.49 without electric water heaters; the alert threshold matters more than the model family.
+Peak alerts are scored as events: onset detection, missed peaks and lead time.
+LightGBM forecast: 73% of onsets at precision 0.60; 28% warned 15 min ahead.
+Tuning the threshold doubles early warnings; its F1 gain does not repeat in 2009.
+Gradient boosting adds about 0.14 of F1 over linear models in both splits.
+On 20 Swiss houses mean F1 is 0.60 with and 0.49 without a water heater.
