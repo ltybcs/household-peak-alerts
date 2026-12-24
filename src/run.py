@@ -86,6 +86,7 @@ def seeds():
         out.setdefault("LightGBM classifier", []).append(score_report(c, M.lgb_classifier(c["X"], c["z"], ok & S["fit"], ok & S["stop"], s)[0]))
         out.setdefault("Lead-aware classifier", []).append(score_report(c, M.lgb_classifier(c["X"], lead_label(c), ok & S["fit"], ok & S["stop"], s)[0]))
         out.setdefault("MLP", []).append(score_report(c, M.mlp(c["X"], c["z"], ok & S["train"], s)))
+        out.setdefault("LightGBM forecast", []).append(score_report(c, M.lgb_forecast(c["X"], c["Y"], ok & S["fit"], ok & S["stop"], seed=s)[0].max(1), fixed=c["tau"]))
     json.dump(out, open(RES / "seeds.json", "w"), indent=1)
 
 
