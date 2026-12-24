@@ -18,7 +18,7 @@ D. Polezhaev: conceptualisation, methodology, software, formal analysis, writing
 
 ## Use of AI Tools
 
-During the preparation of this work the authors used an AI-based coding assistant (Freebuff coding agent) to draft parts of the analysis code, the scripts that build the tables and the manuscript, and to edit the language of the text. The authors checked the generated code and text, re-ran the full pipeline, and verified every number in the tables against the result files. The authors take full responsibility for the content of the manuscript.
+During the preparation of this work the authors used an AI-based coding assistant (Freebuff coding agent) to draft parts of the analysis code, the scripts that build the tables and the manuscript, and to edit the language of the text. The authors also used an AI assistant (Anthropic Claude) to review the draft, the code and the consistency of the numbers with the result files. The authors checked the generated code and text, re-ran the full pipeline, and verified every number in the tables against the result files. The authors take full responsibility for the content of the manuscript.
 
 ## Data and Code Availability
 

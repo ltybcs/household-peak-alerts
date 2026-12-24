@@ -657,7 +657,7 @@ cols = [
     ("What transfers, and what does not", GREEN,
      ["Learned models beat persistence and climatology in pooled F1 in both groups.",
       "Not in every house: forecast is below persistence in 4 of 20 houses (199529, 132967, 142999, 132256) and below climatology in 152807.",
-      "Early warnings 40\u201347% (vs 25\u201328% on UCI), at lower precision; spread 0.17\u20130.95; lead-aware label adds nothing."]),
+      "Early warnings 40\u201347% (vs 25\u201328% on UCI), at lower precision; per-house F1 0.17\u20130.95."]),
 ]
 xx = 0.75
 for head, col, items in cols:
@@ -666,7 +666,7 @@ for head, col, items in cols:
     tf = tb(s, xx + 0.22, 5.19, 3.47, 1.52)
     para(tf, head, size=11.6, bold=True, color=NAVY, first=True, after=2)
     for it in items:
-        para(tf, it, size=9.7, after=2, spacing=1.0)
+        para(tf, it, size=9.4, after=2, spacing=1.0)
     xx += 4.03
 notes(s, "The Swiss experiment repeats the whole protocol per house. The qualitative ranking transfers in pooled form: learned models beat persistence and climatology in both groups. "
          "The advantage is not uniform by house: the forecast is below persistence in four of the twenty houses and below climatology in one. "
@@ -697,13 +697,13 @@ notes(s, "The main limitation is data: one old house in fine resolution and twen
 # ================================================================== 17. Feedback and changes
 s = slide(WHITE)
 footer(s)
-header(s, "Feedback: comment, change, location in the paper", "How each comment on the first version was answered in the revised manuscript.")
+header(s, "Internal review: comment, change, location in the paper", "How each point of our own review of the first version was answered in the revised manuscript.")
 rows = [
-    ["Seed stability shown only for classifiers and MLP", "Added LightGBM forecast over 5 seeds: F1 0.658 (stable), recall 70.3% (66.3\u201373.2%), early 25.4%", "Sec. 6.7, Table 9, Abstract"],
+    ["Seed stability shown only for classifiers and MLP", "Added LightGBM forecast over 5 seeds: F1 0.658 (stable), recall 70.3% (66.3\u201373.2%), early 25.4%", "Sec. 6.7, Table 17, Abstract"],
     ["\u201cRoutes are equivalent\u201d does not hold in 2009", "Claim limited to 2010; replay reported: forecast +0.045 F1, classifier +8.5 pts early warnings", "Sec. 6.7, 8.1; Slides 10, 13, 18"],
     ["F1 gain of tuned threshold not confirmed in 2009", "Replay gain +0.015 [\u22120.005, 0.036] reported; recall and early-warning gains kept", "Sec. 6.7, 8.1; Slide 9"],
     ["\u201cLearned models beat baselines on all 20 houses\u201d", "Corrected to pooled group result; forecast below persistence in 4 houses, climatology in 1", "Sec. 7.6; Slides 15, 18"],
-    ["Highlights: threshold \u201cmore important than model family\u201d", "Reworded: tuning adds 0.034 F1, linear to boosting about 0.14", "Highlights, Sec. 8.1"],
+    ["Highlights: threshold \u201cmore important than model family\u201d", "Reworded: tuning adds 0.034 F1; boosting adds 0.12\u20130.14, the classifier 0.07\u20130.09 in 2009", "Highlights, Sec. 8.1"],
     ["Numeric and wording errors (8.1, 7.4, 7.3, 6.6, 8.5, 5.1)", "All checked against the result files and corrected", "Sec. 5.1, 6.6, 7.3, 7.4, 8.1, 8.5, 9.2"],
     ["Table notes 1 and 9; Tables 26 and 28; reference [2]", "Section 7, fitting and stopping blocks, p = 0.5 for classifiers, per-house group B table, full author names", "Tables 1, 9, 26, 28; Ref. [2]"],
     ["Equations (2) and (18), wk_mean, code backticks", "Equations rewritten and the Word build now sets code in monospace", "Sec. 3.2, 4.1, 4.4, 5.4"],
@@ -711,7 +711,7 @@ rows = [
 ]
 ptable(s, 0.75, 1.55, 11.85, [3.55, 5.25, 3.05], rows,
        header=["Comment", "What we changed", "Where in the paper"], font=9.1, row_h=0.49, head_h=0.36)
-notes(s, "This slide lists the comments on the first version and what was done about each one. "
+notes(s, "This slide lists the points from our own internal review of the first version, not a journal review, and what was done about each one. "
          "The main scientific corrections are three: the seed check now includes the LightGBM forecast, the equivalence of the two routes is limited to the 2010 test year, "
          "and the gain in F1 from tuning the threshold is reported as not confirmed in 2009. "
          "For the Swiss houses, the claim is limited to pooled group results, because the forecast loses to persistence in four houses and to climatology in one. "

@@ -455,6 +455,17 @@ def add_table(key):
             p.paragraph_format.line_spacing = 1.0
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER
             add_runs(p, resolve(str(txt)), size=fsize, bold=str(row[0]).startswith(("Mean", "Pooled")))
+    # keep the header with the body and do not split rows: a short table stays on one page
+    nrow = len(tb["rows"]) + 1
+    for i, row in enumerate(table.rows):
+        trPr = row._tr.get_or_add_trPr()
+        cs = OxmlElement("w:cantSplit")
+        cs.set(qn("w:val"), "true")
+        trPr.append(cs)
+        if i < 4 or (nrow <= 14 and i < nrow - 1):
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    p.paragraph_format.keep_with_next = True
     if tb.get("note"):
         nt = doc.add_paragraph()
         nt.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
