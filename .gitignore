@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data files: download them, they are too large for git (see README)
+data/*.txt
+data/*.zip
+data/*.csv
+
+# Large score pickles: regenerate with src/run.py / src/swiss.py
+results/*.pkl
+
+# Local temporary files
+*.log
