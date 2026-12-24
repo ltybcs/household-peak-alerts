@@ -703,7 +703,7 @@ rows = [
     ["\u201cRoutes are equivalent\u201d does not hold in 2009", "Claim limited to 2010; replay reported: forecast +0.045 F1, classifier +8.5 pts early warnings", "Sec. 6.7, 8.1; Slides 10, 13, 18"],
     ["F1 gain of tuned threshold not confirmed in 2009", "Replay gain +0.015 [\u22120.005, 0.036] reported; recall and early-warning gains kept", "Sec. 6.7, 8.1; Slide 9"],
     ["\u201cLearned models beat baselines on all 20 houses\u201d", "Corrected to pooled group result; forecast below persistence in 4 houses, climatology in 1", "Sec. 7.6; Slides 15, 18"],
-    ["Highlights: threshold \u201cmore important than model family\u201d", "Reworded: tuning adds 0.034 F1; boosting adds 0.12\u20130.14, the classifier 0.07\u20130.09 in 2009", "Highlights, Sec. 8.1"],
+    ["Highlights: threshold \u201cmore important than model family\u201d", "Reworded: tuning adds 0.034 F1; boosting adds 0.12\u20130.15 (forecast), the classifier 0.07\u20130.14", "Highlights, Sec. 8.1"],
     ["Numeric and wording errors (8.1, 7.4, 7.3, 6.6, 8.5, 5.1)", "All checked against the result files and corrected", "Sec. 5.1, 6.6, 7.3, 7.4, 8.1, 8.5, 9.2"],
     ["Table notes 1 and 9; Tables 26 and 28; reference [2]", "Section 7, fitting and stopping blocks, p = 0.5 for classifiers, per-house group B table, full author names", "Tables 1, 9, 26, 28; Ref. [2]"],
     ["Equations (2) and (18), wk_mean, code backticks", "Equations rewritten and the Word build now sets code in monospace", "Sec. 3.2, 4.1, 4.4, 5.4"],
